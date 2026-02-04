@@ -1,0 +1,81 @@
+
+[     UTC     ] Logs for ethical-ai-governance-checker-optimizer.streamlit.app/
+────────────────────────────────────────────────────────────────────────────────────────
+[08:36:00] 🖥 Provisioning machine...
+[08:36:00] 🎛 Preparing system...
+[08:36:00] ⛓ Spinning up manager process...
+[08:09:26] 🚀 Starting up repository: 'ethical-ai-governance-checker-optimizer', branch: 'main', main module: 'app.py'
+[08:09:26] 🐙 Cloning repository...
+[08:09:27] 🐙 Cloning into '/mount/src/ethical-ai-governance-checker-optimizer'...
+
+[08:09:27] 🐙 Cloned repository!
+[08:09:27] 🐙 Pulling code changes from Github...
+[08:09:27] 📦 Processing dependencies...
+
+──────────────────────────────────────── uv ───────────────────────────────────────────
+
+Using uv pip install.
+Using Python 3.13.11 environment at /home/adminuser/venv
+Resolved 54 packages in 2.18s
+  × Failed to download and build `pillow==10.2.0`
+  ╰─▶ Build backend failed to determine requirements with `build_wheel()`
+      (exit status: 1)
+
+      [stderr]
+      Traceback (most recent call last):
+        File "<string>", line 14, in <module>
+          requires = get_requires_for_build({})
+        File
+      "/home/adminuser/.cache/uv/builds-v0/.tmpIklGT1/lib/python3.13/site-packages/setuptools/build_meta.py",
+      line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File
+      "/home/adminuser/.cache/uv/builds-v0/.tmpIklGT1/lib/python3.13/site-packages/setuptools/build_meta.py",
+      line 301, in _get_build_requires
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File
+      "/home/adminuser/.cache/uv/builds-v0/.tmpIklGT1/lib/python3.13/site-packages/setuptools/build_meta.py",
+      line 317, in run_setup
+          exec(code, locals())
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 31, in <module>
+        File "<string>", line 28, in get_version
+      KeyError: '__version__'
+
+Checking if Streamlit is installed
+Installing rich for an improved exception logging
+Using uv pip install.
+Using Python 3.13.11 environment at /home/adminuser/venv[2026-02-04 08:09:37.830795] 
+Resolved [2026-02-04 08:09:37.887817] 4 packages[2026-02-04 08:09:37.888269]  [2026-02-04 08:09:37.888578] in 51ms[2026-02-04 08:09:37.888831] 
+Prepared 1 package in 54ms
+Installed 4 packages in 14ms
+ + markdown-it-py==4.0.0
+ + mdurl==0.1.2
+ + pygments==2.19.2
+ + rich==14.3.2
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+
+──────────────────────────────────────── pip ───────────────────────────────────────────
+
+Using standard pip install.
+Collecting streamlit==1.31.0 (from -r /mount/src/ethical-ai-governance-checker-optimizer/requirements.txt (line 1))
+  Downloading streamlit-1.31.0-py2.py3-none-any.whl.metadata (8.1 kB)
+Collecting pandas==2.2.0 (from -r /mount/src/ethical-ai-governance-checker-optimizer/requirements.txt (line 2))
+  Downloading pandas-2.2.0.tar.gz (4.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 79.0 MB/s eta 0:00:00[2026-02-04 08:09:39.802090] 
+  Installing build dependencies: started
+  Installing build dependencies: still running...
+  Installing build dependencies: still running...
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): still running...
+[08:57:09] ❗️ installer returned a non-zero exit code
+[08:57:09] ❗️ Error during processing dependencies! Please fix the error and push an update, or try restarting the app.
