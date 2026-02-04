@@ -1086,6 +1086,49 @@ elif page == t("📈 Simulate Impact", "📈 Simulate Impact"):
                                     - {t('Document fairness metrics untuk compliance', 'Document fairness metrics for compliance')}
                                     """)
                             
+                                # Download Results
+                                st.markdown("---")
+                                st.markdown(f"### {t('💾 Download Analysis', '💾 Download Analysis')}")
+                                
+                                col1, col2 = st.columns(2)
+                                
+                                with col1:
+                                    # CSV
+                                    csv = breakdown_df.to_csv(index=False).encode('utf-8')
+                                    st.download_button(
+                                        label=t("📥 Download Breakdown (CSV)", "📥 Download Breakdown (CSV)"),
+                                        data=csv,
+                                        file_name=f"fairness_analysis_{datetime.now().strftime('%Y%m%d')}.csv",
+                                        mime="text/csv"
+                                    )
+                                
+                                with col2:
+                                    # Text Report
+                                    report_text = f"""
+ETHICAL AI GOVERNANCE CHECKER - FAIRNESS ANALYSIS
+Date: {datetime.now().strftime("%Y-%m-%d %H:%M")}
+
+METRICS
+------------------
+Disparate Impact Ratio: {disparate_impact:.2f}
+Bias Probability: {bias_prob:.1f}%
+
+BREAKDOWN BY GROUP
+------------------
+{breakdown_df.to_string(index=False)}
+
+RECOMMENDATIONS
+------------------
+{"- Bias detected! Diversify training data (+20%)" if disparate_impact < 0.8 else "- Fairness standards met."}
+{"- Review algorithms for bias" if disparate_impact < 0.8 else "- Continue regular monitoring"}
+"""
+                                    st.download_button(
+                                        label=t("📥 Download Summary (TXT)", "📥 Download Summary (TXT)"),
+                                        data=report_text,
+                                        file_name=f"fairness_report_{datetime.now().strftime('%Y%m%d')}.txt",
+                                        mime="text/plain"
+                                    )
+                            
                             else:
                                 st.error(t("⚠️ Tidak cukup data untuk analisis. Pastikan target variable adalah numeric atau binary.",
                                           "⚠️ Not enough data for analysis. Make sure target variable is numeric or binary."))
@@ -1435,6 +1478,40 @@ elif page == t("⚡ What-If Scenarios", "⚡ What-If Scenarios"):
         })
         
         st.dataframe(comparison_df, use_container_width=True)
+        
+        # Download Scenario
+        st.markdown(f"### {t('💾 Download Scenario', '💾 Download Scenario')}")
+        
+        col1, col2 = st.columns(2)
+        with col1:
+            csv_scenario = comparison_df.to_csv(index=False).encode('utf-8')
+            st.download_button(
+                label=t("📥 Download Comparison (CSV)", "📥 Download Comparison (CSV)"),
+                data=csv_scenario,
+                file_name=f"what_if_scenario_{datetime.now().strftime('%Y%m%d')}.csv",
+                mime="text/csv"
+            )
+        
+        with col2:
+            scenario_text = f"""
+WHAT-IF SCENARIO SIMULATION
+Date: {datetime.now().strftime("%Y-%m-%d %H:%M")}
+
+BASELINE vs SCENARIO
+------------------
+Governance Score: {baseline['governance_score']:.1f}% -> {governance_new:.1f}% ({delta:+.1f}%)
+Risk Level: {baseline['risk_level']} -> {risk_level_new}
+
+DETAILED COMPARISON
+------------------
+{comparison_df.to_string(index=False)}
+"""
+            st.download_button(
+                label=t("📥 Download Summary (TXT)", "📥 Download Summary (TXT)"),
+                data=scenario_text,
+                file_name=f"what_if_report_{datetime.now().strftime('%Y%m%d')}.txt",
+                mime="text/plain"
+            )
         
         # Visualization
         st.markdown(f"### {t('📊 Visual Comparison', '📊 Visual Comparison')}")
